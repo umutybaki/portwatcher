@@ -1,0 +1,4 @@
+# Only these files are public on portwatcher.umutybaki.com.
+*
+!index.html
+!PortWatcher_screenshot.png
