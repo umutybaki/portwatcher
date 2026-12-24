@@ -12,6 +12,8 @@
   },
   "workers_dev": false,
   "preview_urls": false,
+  // Workers Builds runs `npx wrangler preview` on other branches; it needs this block, even empty.
+  "previews": {},
   "routes": [{ "pattern": "portwatcher.umutybaki.com", "custom_domain": true }],
   "vars": { "ANALYTICS_ORIGIN": "https://analytics.frakta.com.tr" },
   "secrets_store_secrets": [
