@@ -6,3 +6,5 @@ build/
 *.dmg
 AppIcon.icns
 AppIcon.iconset
+node_modules/
+.wrangler/

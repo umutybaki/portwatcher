@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portwatcher",
+  "compatibility_date": "2026-11-01",
+  // Only /_a/* runs the Worker (the analytics proxy); every other path is a static asset.
+  "main": "worker/index.js",
+  // .assetsignore lists the files that are public.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/_a/*"]
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "portwatcher.umutybaki.com", "custom_domain": true }],
+  "vars": { "ANALYTICS_ORIGIN": "https://analytics.frakta.com.tr" },
+  "secrets_store_secrets": [
+    {
+      "binding": "FRAKTA_ANALYTICS_SECRET",
+      "store_id": "4877c5ef23494d8f9a03d348be5f0b58",
+      "secret_name": "ANALYTICS_PROXY_SECRET"
+    }
+  ]
+}
